@@ -184,6 +184,7 @@ We will use a star-schema approach where appropriate.
 ### Gold KPIs we have prepared:
 **Finance KPIs:**
 
+```text
 KPI	                                  Gold source	                              Calculation
 ----                                   ----------                              -------------
 Gross Revenue	                    fact_order_economics	                        Qty × Selling price
@@ -211,7 +212,7 @@ Allocation Delay	                  fact_order_fulfillment	                      
 Freight per Order	                  fact_order_economics	                          Freight / orders
 Factory Performance	                agg_factory_performance	                        Combined production and delivery metrics
 Return Rate	                        fact_returns + order facts	                    Returned orders / orders
-
+```
 
 ### production improvements:
 ```text
@@ -228,6 +229,10 @@ Synthetic data	                                                      Integrate r
 Simple capacity calculation	                                          Add reservations, concurrency handling and allocation history
 Simplified tariff matching	                                          Implement effective-date and customs-rule logic
 ```
+
+### we'll connect our Gold layer in Databricks to Power BI and build two business-facing dashboards:
+1. Finance Dashboard — Revenue, contribution profit, margins, freight, customs duties, payment fees, refunds and product profitability.
+2. Supply Chain Dashboard — Factory performance, capacity utilization, production quality, order fulfillment, delivery delays and returns.
 
 
 ## Important Terminologies:
